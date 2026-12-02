@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101c28">
+<title>ANATOMY VET — Реалистичный 3D-атлас</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1520;--panel:#142333;--line:#2b4053;--text:#edf4f8;--muted:#a9bac8;--accent:#64c6bd}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{padding:13px 16px;background:#101e2c;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:.08em;font-size:18px}.brand span{color:var(--accent)}.sub{color:var(--muted);font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}a.btn{display:inline-block;text-decoration:none;color:#08201e;background:var(--accent);font-weight:800;padding:10px 14px;border-radius:10px}a.secondary{background:#23384a;color:var(--text);border:1px solid var(--line)}
+main{padding:14px;max-width:1500px;margin:auto}.intro{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px}.intro h1{font-size:clamp(20px,3vw,28px);margin:0 0 4px}.intro p{margin:0;color:var(--muted)}
+.frame-wrap{height:calc(100dvh - 174px);min-height:520px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f5f6f7}iframe{width:100%;height:100%;border:0;background:#fff}
+.note{color:var(--muted);font-size:12px;margin:10px 2px 0}.fallback{padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-top:12px}.fallback strong{color:var(--accent)}
+@media(max-width:650px){header{align-items:flex-start}.frame-wrap{height:calc(100dvh - 215px);min-height:460px}main{padding:10px}.intro{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header>
+  <div><div class="brand">ANATOMY <span>VET</span></div><div class="sub">Ветеринарная анатомия · реалистичный интерактивный атлас</div></div>
+  <div class="actions"><a class="btn" href="https://vet-atlas.ketbome.com/" target="_blank" rel="noopener">Открыть 3D-атлас отдельно ↗</a></div>
+</header>
+<main>
+  <section class="intro">
+    <div><h1>Реалистичная анатомия животных</h1><p>Кости, органы, мышцы и системы органов в интерактивном 3D.</p></div>
+    <div class="actions"><a class="btn secondary" href="https://vet-atlas.ketbome.com/" target="_blank" rel="noopener">Если окно ниже пустое — нажми сюда</a></div>
+  </section>
+  <div class="frame-wrap">
+    <iframe src="https://vet-atlas.ketbome.com/" title="Интерактивный ветеринарный 3D-атлас" loading="eager" allow="fullscreen; autoplay; xr-spatial-tracking" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  <p class="note">Встроенный атлас создан независимым открытым проектом Vet Atlas. В нём представлены кошка, собака, корова и лошадь; интерфейс самого атласа может отображаться на английском. Модели и материалы принадлежат их авторам и используются на условиях указанных ими лицензий.</p>
+  <div class="fallback"><strong>Важно:</strong> это подключение к существующему ветеринарному 3D-атласу, а не собственные модели, созданные мной. Если браузер не разрешит встроенный просмотр, открой атлас кнопкой выше.</div>
+</main>
+</body>
+</html>
