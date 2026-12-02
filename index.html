@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ANATOMY VET — Атлас анатомии животных</title>
+<style>
+:root{--bg:#f4f6f8;--panel:#fff;--ink:#17212b;--muted:#667482;--line:#e2e8ee;--teal:#167c80;--teal2:#e5f3f2;--nav:#142c38;--gold:#c28b43}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{background:var(--nav);color:#fff;padding:18px max(20px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:800;letter-spacing:.08em}.brand span{color:#80d1ca}.subbrand{color:#c2d0d8;font-size:12px}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav a{color:#e5eef2;text-decoration:none;padding:8px 11px;border-radius:8px;font-size:13px}nav a:hover{background:#294754}
+main{max-width:1180px;margin:26px auto;padding:0 18px}.hero{background:linear-gradient(115deg,#173b48,#1b7778);color:#fff;border-radius:18px;padding:30px;display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center}
+.hero h1{font-size:clamp(28px,4vw,42px);line-height:1.12;margin:0 0 12px}.hero p{color:#d8e9e9;max-width:620px;margin:0}.hero-art{min-height:150px;display:grid;place-items:center;font-size:92px;opacity:.9}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.pill{border:1px solid #ffffff55;border-radius:30px;padding:5px 11px;font-size:12px;color:#e8f5f4}
+.section{margin-top:26px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:13px}.section h2{font-size:23px;margin:0}.muted{color:var(--muted)}.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 5px 18px #1a33400a}
+.viewer{background:#101c24;border-radius:12px;overflow:hidden;position:relative;min-height:380px}
+#stage{width:100%;height:380px;display:block;touch-action:none}
+.viewer-note{position:absolute;left:12px;top:10px;color:#dce9eb;background:#172c36cc;padding:6px 9px;border-radius:7px;font-size:12px}
+.controls{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+button,select,input{font:inherit}button,.control{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 11px;cursor:pointer;color:var(--ink)}button:hover{border-color:var(--teal);color:var(--teal)}button.primary{background:var(--teal);color:white;border-color:var(--teal)}
+select,input{border:1px solid var(--line);border-radius:9px;padding:9px;background:white;max-width:100%}
+.anatomy-list{display:grid;gap:8px;margin-top:12px}.part{display:flex;justify-content:space-between;gap:12px;padding:9px 11px;background:#f7f9fa;border-radius:8px;border:1px solid #edf0f2}.part b{font-size:14px}.part small{color:var(--muted)}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.tab{background:#f2f5f6;border:0}.tab.active{background:var(--teal2);color:#12696c;font-weight:700}
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.info-box{background:#f7f9fa;padding:13px;border-radius:10px}.info-box h3{font-size:14px;margin:0 0 5px}.info-box p{margin:0;color:#52616c;font-size:13px}
+.species{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.species button{text-align:left;padding:14px}.species strong{display:block;margin:5px 0}.species span{font-size:12px;color:var(--muted)}
+.notice{border-left:4px solid var(--gold);background:#fff8ed;padding:12px 14px;border-radius:8px;color:#72572f;font-size:13px}
+footer{max-width:1180px;margin:30px auto;padding:20px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+@media(max-width:800px){.hero,.layout{grid-template-columns:1fr}.hero-art{min-height:80px;font-size:65px}.species{grid-template-columns:repeat(2,1fr)}.info-grid{grid-template-columns:1fr}#stage{height:320px}.viewer{min-height:320px}}
+
+.photo-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:16px}
+.photo-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.photo-card img{display:block;width:100%;height:205px;object-fit:contain;background:#101820}
+.photo-card .photo-caption{padding:11px 12px}
+.photo-card strong{display:block;font-size:14px}
+.photo-card small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.photo-card a{color:var(--teal);font-size:12px}
+@media(max-width:800px){.photo-gallery{grid-template-columns:1fr}.photo-card img{height:230px}}
+
+</style>
+</head>
+<body>
+<header>
+ <div><div class="brand">ANATOMY <span>VET</span></div><div class="subbrand">Русскоязычный ветеринарный анатомический атлас</div></div>
+ <nav><a href="#кости">Кости</a><a href="#3d">3D-осмотр</a><a href="#ткани">Ткани</a><a href="#органы">Системы органов</a><a href="#половая">Половая система</a></nav>
+</header>
+<main>
+ <section class="hero">
+  <div><h1>Анатомия животных<br>в деталях</h1><p>Учебный атлас для изучения скелета, костей, тканей и систем органов сельскохозяйственных и домашних животных.</p>
+   <div class="pills"><span class="pill">Русский интерфейс</span><span class="pill">Латинские термины</span><span class="pill">3 учебные 3D-модели · офлайн</span></div>
+  </div><div class="hero-art" aria-hidden="true">🦴</div>
+ </section>
+
+ <section class="section" id="кости">
+  <div class="section-head"><div><h2>Остеология — учение о костях</h2><div class="muted">Выберите вид животного и анатомический объект</div></div>
+   <input id="search" placeholder="Найти кость или термин…" aria-label="Поиск по атласу">
+  </div>
+  <div class="species" id="species">
+   <button class="species-choice primary" data-animal="Крупный рогатый скот">🐄 <strong>Крупный рогатый скот</strong><span>Корова, бык</span></button>
+   <button class="species-choice" data-animal="Лошадь">🐎 <strong>Лошадь</strong><span>Лошадиные</span></button>
+   <button class="species-choice" data-animal="Овца и коза">🐑 <strong>Овца и коза</strong><span>Мелкий рогатый скот</span></button>
+   <button class="species-choice" data-animal="Свинья">🐖 <strong>Свинья</strong><span>Свиньи</span></button>
+   <button class="species-choice" data-animal="Собака">🐕 <strong>Собака</strong><span>Псовые</span></button>
+   <button class="species-choice" data-animal="Кошка">🐈 <strong>Кошка</strong><span>Кошачьи</span></button>
+   <button class="species-choice" data-animal="Птицы">🐓 <strong>Птицы</strong><span>Например, курица</span></button>
+   <button class="species-choice" data-animal="Все виды">📚 <strong>Все виды</strong><span>Сравнительная анатомия</span></button>
+  </div>
+
+  <div class="section-head" style="margin-top:22px">
+   <div><h2>Иллюстрации анатомических структур</h2><div class="muted">Три встроенные учебные схемы для работы без интернета</div></div>
+  </div>
+  <div class="photo-gallery">
+   <article class="photo-card"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MjAgMzAwIj48cmVjdCB3aWR0aD0iNTIwIiBoZWlnaHQ9IjMwMCIgcng9IjE4IiBmaWxsPSIjMTgyYTMyIi8+PGcgZmlsbD0iI2U3ZDhiOSIgc3Ryb2tlPSIjYjQ5ZDc2IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05NSAxNDIgUTY1IDExOCA4NyA4OCBRMTA1IDY0IDEzNyA4MCBRMTU5IDQ4IDE5MCA2OSBRMjExIDgxIDIwOSAxMDggTDIzNiAxMjIgTDI0NCAxNTcgTDIyNCAxODQgTDE5MCAxOTkgTDE1MCAxOTYgTDExOSAxNzdaIi8+PHBhdGggZD0iTTIzOCAxMjIgUTI3NCA5MCAzMTIgMTAxIEwzNDggMTE5IEwzNzggMTE2IFE0MDggMTE4IDQxOSAxNDMgUTQzMCAxNjkgNDA3IDE4NyBMMzY1IDE5OSBMMzMwIDE5MCBMMjk4IDIwNyBMMjU4IDE4NVoiLz48cGF0aCBkPSJNMTExIDExMCBRMTQ1IDkwIDE3NiAxMTYgUTE4NSAxMzUgMTYyIDE0OSBRMTMyIDE1NyAxMTEgMTM3WiIgZmlsbD0iIzE4MmEzMiIvPjxwYXRoIGQ9Ik0yOTAgMTI5IFEzMTkgMTEyIDM0NyAxMzMgUTM1OCAxNTEgMzM3IDE2NSBRMzEwIDE3MSAyOTAgMTUxWiIgZmlsbD0iIzE4MmEzMiIvPjxwYXRoIGQ9Ik0xNjAgMTc3IEwxODMgMjE4IEwyMDggMjIyIEwxOTkgMTg1IE0zNjUgMTg1IEwzODQgMjIwIEw0MDUgMjE3IEwzOTUgMTc3IiBmaWxsPSJub25lIi8+PC9nPjxnIGZpbGw9IiNlN2Q4YjkiPjxjaXJjbGUgY3g9IjE0MCIgY3k9IjE1NSIgcj0iOCIvPjxjaXJjbGUgY3g9IjE2NiIgY3k9IjE2MCIgcj0iOCIvPjxjaXJjbGUgY3g9IjE5MCIgY3k9IjE1NyIgcj0iOCIvPjxwYXRoIGQ9Ik0xMjAgMTkzIEwxNDIgMjE0IEwxNjYgMjEwIEwxNTEgMTkwWiIvPjwvZz48dGV4dCB4PSIyNjAiIHk9IjI3MCIgZmlsbD0iI2RiZThlOCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7QodGF0LXQvNCwINGH0LXRgNC10L/QsCDQvNC70LXQutC+0L/QuNGC0LDRjtGJ0LXQs9C+IMK3INCx0L7QutC+0LLQvtC5INCy0LjQtDwvdGV4dD48L3N2Zz4=" alt="Учебная схема черепа млекопитающего"><div class="photo-caption"><strong>Череп млекопитающего</strong><small>Встроенная учебная схема. Работает без интернета; это не фотография реального препарата.</small></div></article>
+   <article class="photo-card"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MjAgMzAwIj48cmVjdCB3aWR0aD0iNTIwIiBoZWlnaHQ9IjMwMCIgcng9IjE4IiBmaWxsPSIjMTgyYTMyIi8+PGcgc3Ryb2tlPSIjZTdkOGI5IiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0yNTcgNDIgTDI1NyAyNDgiLz48cGF0aCBkPSJNMjU3IDc3IFExNzggNDMgMTI0IDg4IFE4NyAxMjAgMTE4IDE1OSIvPjxwYXRoIGQ9Ik0yNTcgNzcgUTMzNiA0MyAzOTAgODggUTQyNyAxMjAgMzk2IDE1OSIvPjxwYXRoIGQ9Ik0yNTcgMTEyIFExNzYgODEgMTM3IDEyNyBRMTExIDE1OCAxNDYgMTkyIi8+PHBhdGggZD0iTTI1NyAxMTIgUTMzOCA4MSAzNzcgMTI3IFE0MDMgMTU4IDM2OCAxOTIiLz48cGF0aCBkPSJNMjU3IDE0OCBRMTg2IDEyMyAxNTggMTY0IFExNDUgMTkwIDE3NiAyMTYiLz48cGF0aCBkPSJNMjU3IDE0OCBRMzI4IDEyMyAzNTYgMTY0IFEzNjkgMTkwIDMzOCAyMTYiLz48L2c+PGcgZmlsbD0iI2Q3YzZhMiIgc3Ryb2tlPSIjOWU4YTY4IiBzdHJva2Utd2lkdGg9IjQiPjxwYXRoIGQ9Ik0yMzUgMzggUTI1NyAyMCAyNzkgMzggTDI4NiA1OCBMMjI4IDU4WiIvPjxwYXRoIGQ9Ik0yMzYgMjI4IEwyNzggMjI4IEwyOTIgMjYzIEwyMjIgMjYzWiIvPjwvZz48dGV4dCB4PSIyNjAiIHk9IjI4NyIgZmlsbD0iI2RiZThlOCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7QodGF0LXQvNCwINCz0YDRg9C00L3QvtC5INC60LvQtdGC0LrQuCDQuCDQv9C+0LfQstC+0L3QvtGH0L3QuNC60LA8L3RleHQ+PC9zdmc+" alt="Учебная схема грудной клетки и позвоночника"><div class="photo-caption"><strong>Грудная клетка и позвоночник</strong><small>Встроенная учебная схема для знакомства с расположением костей.</small></div></article>
+   <article class="photo-card"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MjAgMzAwIj48cmVjdCB3aWR0aD0iNTIwIiBoZWlnaHQ9IjMwMCIgcng9IjE4IiBmaWxsPSIjMTgyYTMyIi8+PGcgZmlsbD0iI2U3ZDhiOSIgc3Ryb2tlPSIjYjQ5ZDc2IiBzdHJva2Utd2lkdGg9IjUiPjxwYXRoIGQ9Ik0yNDAgNTUgUTI2MCAzMCAyODAgNTUgTDI5MSA4NyBMMjc5IDExMiBMMjQxIDExMiBMMjI5IDg3WiIvPjxwYXRoIGQ9Ik0yMTAgMTE1IFEyNjAgOTMgMzEwIDExNSBMMzMxIDE1MyBMMzAwIDE4MCBMMjIwIDE4MCBMMTg5IDE1M1oiLz48cGF0aCBkPSJNMjIzIDE4NCBMMjk3IDE4NCBMMzE2IDIyMSBMMjg1IDI0OSBMMjM1IDI0OSBMMjA0IDIyMVoiLz48cGF0aCBkPSJNMjQwIDI1MCBMMjgwIDI1MCBMMjkwIDI3MSBMMjMwIDI3MVoiLz48L2c+PGcgZmlsbD0iIzE4MmEzMiI+PGVsbGlwc2UgY3g9IjI2MCIgY3k9IjE1MSIgcng9IjI0IiByeT0iMTgiLz48ZWxsaXBzZSBjeD0iMjYwIiBjeT0iNzgiIHJ4PSIxMCIgcnk9IjgiLz48L2c+PGcgc3Ryb2tlPSIjZDZjNGEwIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTIwNSAxMzUgTDE0NSAxMTAgTTMxNSAxMzUgTDM3NSAxMTAgTTIwOCAxNTcgTDE0MCAxNzQgTTMxMiAxNTcgTDM4MCAxNzQiLz48L2c+PHRleHQgeD0iMjYwIiB5PSIyOTIiIGZpbGw9IiNkYmU4ZTgiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+0KHRhdC10LzQsCDQv9C+0LfQstC+0L3QutCwIMK3INCy0LjQtCDRgdCy0LXRgNGF0YM8L3RleHQ+PC9zdmc+" alt="Учебная схема позвонка"><div class="photo-caption"><strong>Позвонок</strong><small>Встроенная учебная схема с условным изображением частей позвонка.</small></div></article>
+  </div>
+  <p class="muted" style="font-size:12px">Все иллюстрации встроены в файл и доступны офлайн. Это учебные схемы, а не фотографии музейных анатомических препаратов.</p>
+ </section>
+
+ <section class="section layout" id="3d">
+  <div class="card">
+   <div class="section-head"><div><h2>Интерактивный 3D-осмотр</h2><div class="muted" id="animal-label">Крупный рогатый скот · бедренная кость</div></div><span class="pill" style="background:#e5f3f2;color:#167c80;border:0">Демонстрационная модель</span></div>
+   <div class="viewer"><canvas id="stage"></canvas><div class="viewer-note">Перетаскивайте модель для вращения · колесо — масштаб</div></div>
+   <div class="controls">
+    <button id="front">Спереди</button><button id="side">Сбоку</button><button id="back">Сзади</button><button id="top">Сверху</button>
+    <button id="reset" class="primary">Сбросить вид</button>
+   </div>
+   <div class="controls"><button class="model-choice primary" data-model="femur">Бедренная кость</button><button class="model-choice" data-model="skull">Череп</button><button class="model-choice" data-model="vertebra">Позвонок</button><button class="model-choice" data-model="skeleton">Весь скелет</button><button class="model-choice" data-model="heart">Сердце</button><button class="model-choice" data-model="digestive">Пищеварительная система</button></div>
+   <div class="controls"><button id="labels">Показать обозначения</button><button id="cut">Условный разрез</button><button id="spin">Вращение: выкл.</button></div>
+   <p class="muted" style="font-size:12px;margin-bottom:0">Модель построена для демонстрации управления 3D-объектом и не заменяет точный скан анатомического препарата.</p>
+  </div>
+  <div class="card">
+   <h2 style="margin-top:0">Бедренная кость</h2><div class="muted"><i>Os femoris</i> · длинная трубчатая кость</div>
+   <div class="tabs"><button class="tab active" data-tab="description">Описание</button><button class="tab" data-tab="details">Детали</button><button class="tab" data-tab="function">Функции</button></div>
+   <div id="tab-description">
+    <p>Бедренная кость — парная длинная кость свободной части тазовой конечности. Она расположена между тазобедренным и коленным суставами и образует костную основу бедра.</p>
+    <div class="info-grid">
+     <div class="info-box"><h3>Проксимальный конец</h3><p>Включает головку, шейку и вертельную область. Головка сочленяется с вертлужной впадиной таза.</p></div>
+     <div class="info-box"><h3>Тело — диафиз</h3><p>Средняя вытянутая часть кости. Имеет поверхности и края, к которым прикрепляются мышцы.</p></div>
+     <div class="info-box"><h3>Дистальный конец</h3><p>Образует суставные поверхности для соединения с костями голени и надколенником.</p></div>
+     <div class="info-box"><h3>Костная ткань</h3><p>Снаружи расположено компактное вещество, внутри — губчатое вещество и костномозговая полость.</p></div>
+    </div>
+   </div>
+   <div id="tab-details" hidden>
+    <div class="anatomy-list">
+     <div class="part"><b>Головка бедренной кости</b><small>Caput ossis femoris</small></div>
+     <div class="part"><b>Ямка головки</b><small>Fovea capitis</small></div>
+     <div class="part"><b>Большой вертел</b><small>Trochanter major</small></div>
+     <div class="part"><b>Малый вертел</b><small>Trochanter minor</small></div>
+     <div class="part"><b>Тело бедренной кости</b><small>Corpus ossis femoris</small></div>
+     <div class="part"><b>Мыщелки</b><small>Condylus medialis et lateralis</small></div>
+     <div class="part"><b>Межмыщелковая ямка</b><small>Fossa intercondylaris</small></div>
+     <div class="part"><b>Надколенниковая поверхность</b><small>Facies patellaris</small></div>
+    </div>
+   </div>
+   <div id="tab-function" hidden>
+    <ul><li>Передаёт нагрузку от туловища на тазовую конечность.</li><li>Участвует в образовании тазобедренного и коленного суставов.</li><li>Служит местом прикрепления мышц, обеспечивающих движение бедра и голени.</li><li>Содержит костный мозг; костная ткань участвует в минеральном обмене.</li></ul>
+   </div>
+  </div>
+ </section>
+
+ <section class="section" id="ткани">
+  <div class="card"><h2>Гистология — ткани организма</h2><div class="info-grid">
+   <div class="info-box"><h3>Эпителиальная ткань</h3><p>Покрывает поверхности тела, выстилает полости и образует железы.</p></div>
+   <div class="info-box"><h3>Соединительная ткань</h3><p>Объединяет ткани, формирует опору и включает кость, хрящ, кровь и жировую ткань.</p></div>
+   <div class="info-box"><h3>Мышечная ткань</h3><p>Состоит из клеток, способных сокращаться; бывает скелетной, сердечной и гладкой.</p></div>
+   <div class="info-box"><h3>Нервная ткань</h3><p>Воспринимает раздражения, обрабатывает информацию и передаёт нервные импульсы.</p></div>
+  </div></div>
+ </section>
+ <section class="section" id="органы">
+  <div class="card"><h2>Системы органов животных</h2><div class="info-grid">
+   <div class="info-box"><h3>Опорно-двигательная</h3><p>Скелет, суставы, связки и мышцы; опора и движение.</p></div>
+   <div class="info-box"><h3>Пищеварительная</h3><p>Ротовая полость, пищевод, желудок, кишечник, печень и поджелудочная железа.</p></div>
+   <div class="info-box"><h3>Дыхательная</h3><p>Носовая полость, гортань, трахея, бронхи и лёгкие.</p></div>
+   <div class="info-box"><h3>Сердечно-сосудистая</h3><p>Сердце и кровеносные сосуды, обеспечивающие транспорт крови.</p></div>
+   <div class="info-box"><h3>Мочевыделительная</h3><p>Почки, мочеточники, мочевой пузырь и мочеиспускательный канал.</p></div>
+   <div class="info-box"><h3>Нервная и эндокринная</h3><p>Регуляция и согласование работы органов и систем.</p></div>
+  </div></div>
+ </section>
+
+ <section class="section" id="половая">
+  <div class="card">
+   <h2>Половая система животных</h2>
+   <p class="muted">Строение органов размножения самцов и самок. Анатомические названия приведены на русском языке с латинскими терминами для обучения.</p>
+   <div class="tabs">
+    <button class="tab active" data-repro="female">Самка</button>
+    <button class="tab" data-repro="male">Самец</button>
+    <button class="tab" data-repro="species">Различия видов</button>
+   </div>
+   <div id="repro-female">
+    <div class="info-grid">
+     <div class="info-box"><h3>Яичники — Ovaria</h3><p>Парные половые железы. Образуют яйцеклетки и вырабатывают половые гормоны. У разных видов отличаются формой, размером и поверхностью.</p></div>
+     <div class="info-box"><h3>Маточные трубы — Tubae uterinae</h3><p>Парные тонкие трубки. Захватывают яйцеклетку после овуляции; обычно здесь происходит оплодотворение.</p></div>
+     <div class="info-box"><h3>Матка — Uterus</h3><p>Орган, в котором развивается зародыш и плод. У большинства домашних животных матка двурогая: имеются тело, два рога и шейка.</p></div>
+     <div class="info-box"><h3>Влагалище — Vagina</h3><p>Мышечно-эластичный канал между шейкой матки и преддверием. Участвует в совокуплении и является частью родового пути.</p></div>
+     <div class="info-box"><h3>Преддверие влагалища — Vestibulum vaginae</h3><p>Общий участок мочеполового пути, открывающийся наружу половыми губами.</p></div>
+     <div class="info-box"><h3>Наружные половые органы</h3><p>Включают половые губы и клитор; защищают вход в половые пути и участвуют в половой чувствительности.</p></div>
+    </div>
+   </div>
+   <div id="repro-male" hidden>
+    <div class="info-grid">
+     <div class="info-box"><h3>Семенники — Testes</h3><p>Парные половые железы, в которых образуются сперматозоиды и вырабатывается тестостерон.</p></div>
+     <div class="info-box"><h3>Придатки семенников — Epididymides</h3><p>Состоят из головки, тела и хвоста. Здесь сперматозоиды созревают и накапливаются.</p></div>
+     <div class="info-box"><h3>Семявыносящие протоки — Ductus deferentes</h3><p>Проводят сперматозоиды от придатков к тазовой части мочеполового канала.</p></div>
+     <div class="info-box"><h3>Добавочные половые железы</h3><p>В зависимости от вида включают пузырьковидные, предстательную и луковично-мочеиспускательные железы. Их секрет формирует жидкую часть эякулята.</p></div>
+     <div class="info-box"><h3>Мочеполовой канал — Urethra masculina</h3><p>Проводит мочу и семенную жидкость в разное время; является частью мочевой и половой систем самца.</p></div>
+     <div class="info-box"><h3>Половой член — Penis</h3><p>Орган совокупления. Имеет корень, тело и головку; строение и тип эрекции заметно различаются у видов животных.</p></div>
+     <div class="info-box"><h3>Мошонка — Scrotum</h3><p>Кожный мешок, в котором располагаются семенники. Помогает поддерживать температуру, необходимую для нормального сперматогенеза.</p></div>
+     <div class="info-box"><h3>Препуций — Preputium</h3><p>Кожная складка, покрывающая и защищающая свободную часть полового члена.</p></div>
+    </div>
+   </div>
+   <div id="repro-species" hidden>
+    <div class="info-grid">
+     <div class="info-box"><h3>Корова</h3><p>Матка двурогая; рога матки хорошо развиты. Плацента относится к котиледонарному типу.</p></div>
+     <div class="info-box"><h3>Кобыла</h3><p>Матка двурогая, но тело относительно хорошо развито, а рога короче, чем у коровы.</p></div>
+     <div class="info-box"><h3>Овца и коза</h3><p>Матка двурогая; в целом сходна с маткой коровы, но имеет видовые особенности размеров и формы.</p></div>
+     <div class="info-box"><h3>Свинья</h3><p>Имеет очень длинные извитые рога матки, что связано с многоплодностью.</p></div>
+     <div class="info-box"><h3>Собака и кошка</h3><p>Матка двурогая с длинными рогами и коротким телом; особенности репродуктивного цикла различаются.</p></div>
+     <div class="info-box"><h3>Птицы</h3><p>У большинства домашних птиц функционально развиты левый яичник и левая яйцеводная система; яйцевод включает несколько отделов.</p></div>
+    </div>
+   </div>
+   <div class="notice" style="margin-top:14px"><b>Для сравнения:</b> анатомическое строение половых органов отличается у видов. Нельзя автоматически переносить описание коровы на лошадь, свинью, собаку, кошку или птицу.</div>
+  </div>
+ </section>
+
+ <section class="section"><div class="notice"><b>О научной точности.</b> В атласе есть три схематические интерактивные модели и базовые учебные описания. Для каталога настоящих костей нужны проверенные фотографии конкретных анатомических препаратов и отдельные точные 3D-модели для каждого вида животного. Их нельзя выдавать за уже имеющиеся материалы.</div></section>
+</main>
+<footer>ANATOMY VET · Учебный проект по ветеринарной анатомии. Все интерактивные элементы и схемы работают офлайн. Латинские названия приведены как дополнение к русским. Материал предназначен для обучения и требует сверки со специализированными атласами.</footer>
+
+<script>
+const canvas=document.getElementById('stage'),ctx=canvas.getContext('2d');
+let rotY=0,rotX=0,zoom=1,drag=false,lastX=0,lastY=0,spinning=false,cutOn=false,model='femur';
+function resizeCanvas(){const r=canvas.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(r.width*d));canvas.height=Math.max(1,Math.round(r.height*d));ctx.setTransform(d,0,0,d,0,0);drawModel()}
+window.addEventListener('resize',resizeCanvas);
+function project(x,y,z){let cy=Math.cos(rotY),sy=Math.sin(rotY),cx=Math.cos(rotX),sx=Math.sin(rotX);let X=x*cy-z*sy,Z=x*sy+z*cy,Y=y*cx-Z*sx;Z=y*sx+Z*cx;let w=canvas.clientWidth,h=canvas.clientHeight,s=Math.min(w,h)*.20*zoom/(1+Z*.10);return [w/2+X*s,h/2-Y*s,s]}
+function line3(a,b,width=8,color='#d9c8a7'){let A=project(...a),B=project(...b);ctx.strokeStyle=color;ctx.lineWidth=Math.max(1,width*(A[2]+B[2])*.5/1.2);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.stroke()}
+function blob(x,y,z,rx,ry,rz,color='#e5d5b7'){let p=project(x,y,z);ctx.fillStyle=color;ctx.strokeStyle='#9d8968';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(p[0],p[1],Math.max(2,rx*p[2]),Math.max(2,ry*p[2]),rotY*.18,0,Math.PI*2);ctx.fill();ctx.stroke()}
+function drawFemur(){line3([-.12,.7,0],[0,-.65,0],25);blob(-.23,.83,0,.30,.27,.24);blob(.16,.65,0,.22,.30,.22);line3([-.16,.62,0],[-.36,.48,0],13);blob(-.35,.44,0,.20,.19,.18);blob(-.05,-.68,0,.26,.23,.24);blob(-.28,-.83,0,.25,.18,.24);blob(.25,-.83,0,.25,.18,.24)}
+function drawSkull(){blob(-.22,.12,0,.47,.35,.30);blob(.27,.02,0,.45,.24,.24);blob(.53,-.08,0,.25,.14,.18);blob(-.45,.18,.18,.16,.17,.08,'#cbb893');blob(-.45,.18,-.18,.16,.17,.08,'#cbb893');blob(.28,.13,.20,.10,.09,.06,'#182a32');blob(.28,.13,-.20,.10,.09,.06,'#182a32');line3([-.45,-.10,0],[-.25,-.35,0],8);line3([-.1,-.20,0],[.4,-.18,0],7)}
+function drawVertebra(){blob(0,0,0,.36,.28,.25);blob(0,.02,0,.16,.15,.15,'#182a32');line3([0,.10,0],[0,.78,0],13);line3([-.18,.05,0],[-.62,.35,0],11);line3([.18,.05,0],[.62,.35,0],11);line3([-.18,-.10,0],[-.48,-.46,0],10);line3([.18,-.10,0],[.48,-.46,0],10);blob(0,.78,0,.10,.12,.10)}
+function drawSkeleton(){
+ // Схематический силуэт скелета млекопитающего: череп, позвоночник, рёбра и конечности.
+ blob(0,.88,0,.25,.18,.18);line3([0,.68,0],[0,-.38,0],15);
+ for(let k=0;k<6;k++){let y=.48-k*.13;line3([0,y,0],[-.38,y-.08,0],6);line3([0,y,0],[.38,y-.08,0],6)}
+ line3([0,-.38,0],[-.3,-.52,0],12);line3([0,-.38,0],[.3,-.52,0],12);
+ line3([-.28,.48,0],[-.55,.05,0],13);line3([-.55,.05,0],[-.62,-.35,0],9);
+ line3([.28,.48,0],[.55,.05,0],13);line3([.55,.05,0],[.62,-.35,0],9);
+ line3([-.25,-.5,0],[-.34,-.9,0],15);line3([-.34,-.9,0],[-.42,-1.12,0],9);
+ line3([.25,-.5,0],[.34,-.9,0],15);line3([.34,-.9,0],[.42,-1.12,0],9);
+}
+function drawHeart(){blob(0,.05,0,.38,.42,.20,'#bd5a59');line3([-.12,.4,0],[-.23,.72,0],13,'#cf7771');line3([.12,.4,0],[.26,.72,0],13,'#cf7771');line3([-.1,-.25,0],[-.22,-.62,0],10,'#a84348');line3([.1,-.25,0],[.22,-.62,0],10,'#a84348')}
+function drawDigestive(){line3([0,.95,0],[0,.55,0],10,'#d6c6a8');blob(.12,.28,0,.38,.23,.12,'#bb7650');line3([0,.55,0],[0,.22,0],7);blob(-.05,-.15,0,.42,.3,.12,'#d7a06d');line3([-.3,-.35,0],[.3,-.35,0],7,'#b77b50');line3([-.3,-.35,0],[-.3,-.62,0],7,'#b77b50');line3([.3,-.35,0],[.3,-.62,0],7,'#b77b50');line3([0,-.45,0],[0,-.95,0],8,'#d6c6a8')}
+function drawModel(){if(!ctx||!canvas.clientWidth)return;let w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);let g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#142630');g.addColorStop(1,'#09141b');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);ctx.strokeStyle='#29414b';ctx.lineWidth=1;for(let y=h*.78;y<h;y+=22){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}ctx.save();if(cutOn){ctx.globalAlpha=.55}if(model==='femur')drawFemur();else if(model==='skull')drawSkull();else if(model==='vertebra')drawVertebra();else if(model==='skeleton')drawSkeleton();else if(model==='heart')drawHeart();else drawDigestive();ctx.restore();ctx.fillStyle='#d8e7e8';ctx.font='12px system-ui';ctx.fillText(model==='femur'?'Бедренная кость — учебная 3D-схема':model==='skull'?'Череп — учебная 3D-схема':model==='vertebra'?'Позвонок — учебная 3D-схема':model==='skeleton'?'Весь скелет — учебная 3D-схема':model==='heart'?'Сердце — учебная 3D-схема':'Пищеварительная система — учебная 3D-схема',12, h-14)}
+function chooseModel(m){model=m;rotY=0;rotX=0;document.querySelectorAll('.model-choice').forEach(b=>{b.classList.toggle('primary',b.dataset.model===m)});let title=m==='femur'?'Бедренная кость':m==='skull'?'Череп':m==='vertebra'?'Позвонок':m==='skeleton'?'Весь скелет':m==='heart'?'Сердце':'Пищеварительная система';document.getElementById('animal-label').textContent=title+' · учебная модель';drawModel()}
+document.querySelectorAll('.model-choice').forEach(b=>b.addEventListener('click',()=>chooseModel(b.dataset.model)));
+canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointercancel',()=>drag=false);
+canvas.addEventListener('pointermove',e=>{if(!drag)return;rotY+=(e.clientX-lastX)*.012;rotX+=(e.clientY-lastY)*.012;lastX=e.clientX;lastY=e.clientY;drawModel()});
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.65,Math.min(1.8,zoom*(e.deltaY>0?.92:1.08)));drawModel()},{passive:false});
+function setView(x,y){rotY=x;rotX=y;drawModel()}
+document.getElementById('front').onclick=()=>setView(0,0);
+document.getElementById('side').onclick=()=>setView(Math.PI/2,0);
+document.getElementById('back').onclick=()=>setView(Math.PI,0);
+document.getElementById('top').onclick=()=>setView(0,Math.PI/2);
+document.getElementById('reset').onclick=()=>{zoom=1;setView(0,0)};
+document.getElementById('spin').onclick=e=>{spinning=!spinning;e.target.textContent='Вращение: '+(spinning?'вкл.':'выкл.')};
+document.getElementById('cut').onclick=e=>{cutOn=!cutOn;e.target.textContent=cutOn?'Вернуть целую модель':'Условный разрез';drawModel()};
+document.getElementById('labels').onclick=e=>{alert('Учебные обозначения: головка, тело и мыщелки (для бедренной кости); мозговой и лицевой отделы (для черепа); тело, дуга и отростки (для позвонка).');};
+function animate(){if(spinning&&!drag){rotY+=.008;drawModel()}requestAnimationFrame(animate)}
+resizeCanvas();animate();
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');['description','details','function'].forEach(id=>document.getElementById('tab-'+id).hidden=id!==b.dataset.tab)});
+document.querySelectorAll('.species-choice').forEach(b=>b.onclick=()=>{document.querySelectorAll('.species-choice').forEach(x=>x.classList.remove('primary'));b.classList.add('primary');document.getElementById('animal-label').textContent=b.dataset.animal+' · бедренная кость';});
+
+document.querySelectorAll('[data-repro]').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('[data-repro]').forEach(x=>x.classList.remove('active'));
+ b.classList.add('active');
+ ['female','male','species'].forEach(id=>document.getElementById('repro-'+id).hidden=id!==b.dataset.repro);
+});
+
+document.getElementById('search').addEventListener('input',e=>{let q=e.target.value.toLowerCase();document.querySelectorAll('.part').forEach(p=>p.style.display=p.textContent.toLowerCase().includes(q)?'flex':'none')});
+</script>
+
+<style>
+#vet-game{font-family:inherit;color:inherit;margin:28px auto;padding:18px;max-width:1100px;border:1px solid #9bb9aa;border-radius:18px;background:linear-gradient(135deg,#eef8f1,#f5f8ff)}
+#vet-game h2,#vet-game h3{margin-top:0}
+#vet-game .vg-top{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+#vet-game .vg-stats{display:flex;gap:10px;flex-wrap:wrap}
+#vet-game .vg-pill{background:#fff;border:1px solid #c8d9d0;border-radius:999px;padding:8px 12px;font-weight:700}
+#vet-game .vg-card{background:#fff;border:1px solid #d6e2dc;border-radius:14px;padding:16px;margin-top:14px}
+#vet-game .vg-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:14px}
+#vet-game button{border:0;border-radius:10px;padding:12px 15px;background:#176b4b;color:#fff;font-weight:700;cursor:pointer}
+#vet-game button:hover{filter:brightness(1.08)}
+#vet-game button:disabled{opacity:.65;cursor:default}
+#vet-game .vg-option{background:#f1f6f3;color:#163d2d;border:1px solid #bfd2c7;text-align:left}
+#vet-game .vg-option.correct{background:#d8f5df;border-color:#3b9b59}
+#vet-game .vg-option.wrong{background:#ffe2df;border-color:#d66a5d}
+#vet-game .vg-muted{color:#52665c;font-size:.95em}
+#vet-game .vg-progress{height:10px;background:#d9e6df;border-radius:99px;overflow:hidden;margin-top:12px}
+#vet-game .vg-progress span{display:block;height:100%;width:0;background:#21865d;transition:width .25s}
+#vet-game .vg-feedback{min-height:28px;font-weight:700;margin-top:12px}
+#vet-game .vg-next{margin-top:12px}
+@media(max-width:600px){#vet-game{padding:12px;margin:16px 8px}#vet-game .vg-card{padding:12px}}
+</style>
+
+
+<style>
+#anatomy-course{max-width:1180px;margin:30px auto;padding:20px;border-radius:18px;background:#f0f6f4;border:1px solid #c9ddd4;color:#172b24}
+#anatomy-course .ac-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+#anatomy-course .ac-stat{display:flex;gap:8px;flex-wrap:wrap}
+#anatomy-course .ac-chip{padding:8px 12px;background:#fff;border:1px solid #c9ddd4;border-radius:30px;font-weight:700}
+#anatomy-course .ac-card{background:#fff;border:1px solid #d6e3dd;border-radius:14px;padding:16px;margin-top:14px}
+#anatomy-course .ac-track{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+#anatomy-course .ac-step{font-size:13px;border:1px solid #bfd1c8;background:#fff;color:#38584a;padding:7px 10px;border-radius:20px}
+#anatomy-course .ac-step.active{background:#176b4b;color:white;border-color:#176b4b}
+#anatomy-course .ac-step.done{background:#d8f3e2;color:#155b35}
+#anatomy-course .ac-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px;margin-top:14px}
+#anatomy-course button{cursor:pointer;border-radius:10px;border:1px solid #bfd1c8;padding:11px 13px;background:#f4f8f6;color:#183d2d;font-weight:700}
+#anatomy-course button:hover{border-color:#176b4b}
+#anatomy-course button:disabled{opacity:.6;cursor:default}
+#anatomy-course .ac-main{background:#176b4b;color:#fff;border-color:#176b4b}
+#anatomy-course .ac-muted{color:#52675c;font-size:14px}
+#anatomy-course .ac-feedback{min-height:30px;margin-top:12px;font-weight:700}
+#anatomy-course .ac-lock{background:#fff5df;border:1px solid #e4c987;border-radius:10px;padding:10px;margin-top:10px}
+@media(max-width:600px){#anatomy-course{padding:12px;margin:18px 8px}#anatomy-course .ac-card{padding:12px}}
+</style>
+<section id="anatomy-course">
+ <div class="ac-head">
+  <div><h2>Учебная практика: анатомия и физиология животных</h2><div class="ac-muted">Последовательный курс с проверкой знаний. Все задания и подписи на русском языке.</div></div>
+  <div class="ac-stat"><span class="ac-chip">⭐ Баллы: <b id="ac-score">0</b></span><span class="ac-chip">Ошибки: <b id="ac-errors">0</b></span></div>
+ </div>
+ <div class="ac-track" id="ac-track"></div>
+ <div class="ac-card">
+  <div class="ac-muted" id="ac-stage-label">Этап 1 из 5</div>
+  <h3 id="ac-title">Обозначение частей кости</h3>
+  <p id="ac-task">Выберите правильное название структуры.</p>
+  <div class="ac-options" id="ac-options"></div>
+  <div class="ac-feedback" id="ac-feedback" aria-live="polite"></div>
+  <div class="ac-lock" id="ac-lock">Правило: при ошибке баллы снимаются, а задание остаётся открытым. К следующему этапу можно перейти только после правильного выполнения всех пунктов текущего этапа.</div>
+  <button class="ac-main" id="ac-continue" hidden>Продолжить</button>
+ </div>
+ <div class="ac-card">
+  <h3>Как проходить практику</h3>
+  <p class="ac-muted">1. Изучай модель в разделе 3D-осмотра: вращай её мышкой или пальцем, меняй масштаб и ракурс. 2. Отвечай на задания по обозначениям и топографии. 3. При ошибке получаешь объяснение и потерю баллов, но не можешь перескочить дальше. 4. Каждый этап открывается только после успешного завершения предыдущего.</p>
+  <button id="ac-reset">Сбросить прохождение и начать сначала</button>
+ </div>
+</section>
+<script>
+(function(){
+ const stages=[
+  {name:"Обозначение частей кости",desc:"Выберите анатомическую структуру бедренной кости.",items:[
+   ["Как называется округлая проксимальная часть бедренной кости, входящая в вертлужную впадину?","Головка бедренной кости",["Головка бедренной кости","Большой вертел","Мыщелок","Надколенник"],"Головка бедренной кости сочленяется с вертлужной впадиной таза."],
+   ["Как называется крупный выступ рядом с шейкой бедренной кости?","Большой вертел",["Большой вертел","Малый вертел","Блок кости","Ямка надколенника"],"Большой вертел служит местом прикрепления мышц."],
+   ["Как называется длинная центральная часть трубчатой кости?","Тело (диафиз)",["Тело (диафиз)","Эпифиз","Суставная ямка","Надкостница"],"Диафиз — тело длинной трубчатой кости."],
+   ["Как называются расширенные концы длинной кости?","Эпифизы",["Эпифизы","Диафизы","Швы","Отростки"],"Эпифизы — концевые отделы длинной кости."],
+   ["Как называется наружная оболочка кости, кроме суставных поверхностей?","Надкостница",["Надкостница","Костный мозг","Эндост","Хрящ"],"Надкостница покрывает кость снаружи и участвует в питании и восстановлении."],
+   ["Как называется плотное наружное вещество кости?","Компактное вещество",["Компактное вещество","Губчатое вещество","Синовия","Связка"],"Компактное вещество образует плотный наружный слой костей."]
+  ]},
+  {name:"Сборка отдела скелета",desc:"Соберите грудную клетку в правильной топографической последовательности.",items:[
+   ["Что располагается по средней линии дорсально и служит опорой для рёбер?","Грудные позвонки",["Грудные позвонки","Грудина","Лопатки","Тазовые кости"],"Грудные позвонки находятся дорсально; к ним прикрепляются рёбра."],
+   ["Какие кости образуют боковые стенки грудной клетки?","Рёбра",["Рёбра","Позвонки","Кости таза","Кости запястья"],"Рёбра располагаются по бокам грудной клетки."],
+   ["Какая кость формирует вентральную часть грудной клетки?","Грудина",["Грудина","Крестец","Лопатка","Бедренная кость"],"Грудина располагается вентрально и соединяется с рёбрами через рёберные хрящи."],
+   ["Чем многие рёбра соединяются с грудиной?","Рёберными хрящами",["Рёберными хрящами","Сухожилиями","Межпозвоночными дисками","Костным мозгом"],"Рёберные хрящи обеспечивают соединение рёбер с грудиной у рёбер, имеющих такое соединение."],
+   ["Какая структура закрывает грудную полость снизу и участвует в дыхании?","Диафрагма",["Диафрагма","Надкостница","Плевра","Глотка"],"Диафрагма отделяет грудную полость от брюшной и является важной дыхательной мышцей."]
+  ]},
+  {name:"Сборка целого скелета",desc:"Определите правильное расположение крупных отделов скелета.",items:[
+   ["Какой отдел скелета образует ось тела?","Осевой скелет",["Осевой скелет","Скелет свободной конечности","Пояс конечности","Черепная коробка"],"Осевой скелет включает череп, позвоночный столб, рёбра и грудину."],
+   ["Что относится к осевому скелету?","Позвоночный столб",["Позвоночный столб","Лопатка","Плечевая кость","Бедренная кость"],"Позвоночный столб — центральная часть осевого скелета."],
+   ["Какой пояс соединяет грудную конечность с туловищем у домашних млекопитающих?","Плечевой пояс",["Плечевой пояс","Тазовый пояс","Поясничный отдел","Грудная клетка"],"Плечевой пояс связывает грудную конечность с туловищем; у домашних млекопитающих ключица обычно редуцирована или отсутствует."],
+   ["Какой пояс соединяет тазовую конечность с позвоночником?","Тазовый пояс",["Тазовый пояс","Плечевой пояс","Грудная кость","Череп"],"Тазовый пояс соединяется с крестцовым отделом позвоночника."],
+   ["Какая кость расположена между лопаткой и костями предплечья?","Плечевая кость",["Плечевая кость","Лучевая кость","Бедренная кость","Большеберцовая кость"],"Плечевая кость относится к проксимальному отделу свободной грудной конечности."],
+   ["Какая кость расположена между тазом и костями голени?","Бедренная кость",["Бедренная кость","Плечевая кость","Локтевая кость","Пяточная кость"],"Бедренная кость — проксимальный сегмент свободной тазовой конечности."]
+  ]},
+  {name:"Обозначение органов",desc:"Найдите орган по его расположению и функции.",items:[
+   ["Какой орган расположен в грудной полости и обеспечивает газообмен?","Лёгкие",["Лёгкие","Печень","Почки","Желудок"],"Лёгкие расположены в грудной полости и обеспечивают газообмен."],
+   ["Какой орган находится преимущественно в передней части брюшной полости и образует желчь?","Печень",["Печень","Селезёнка","Мочевой пузырь","Поджелудочная железа"],"Печень образует желчь и выполняет множество обменных функций."],
+   ["Какой орган фильтрует кровь и образует мочу?","Почки",["Почки","Лёгкие","Сердце","Тонкая кишка"],"Почки относятся к мочевой системе."],
+   ["Какой орган перекачивает кровь по сосудам?","Сердце",["Сердце","Печень","Желудок","Трахея"],"Сердце — центральный орган кровеносной системы."],
+   ["В каком отделе пищеварительного тракта происходит основное всасывание питательных веществ?","Тонкая кишка",["Тонкая кишка","Пищевод","Ротовая полость","Толстая кишка"],"Тонкая кишка — основной участок переваривания и всасывания питательных веществ."],
+   ["Какой орган соединяет глотку с желудком?","Пищевод",["Пищевод","Трахея","Мочеточник","Двенадцатиперстная кишка"],"Пищевод проводит пищу из глотки в желудок."]
+  ]},
+  {name:"Сборка системы органов",desc:"Соберите дыхательную систему по ходу движения воздуха.",items:[
+   ["Какой отдел первым принимает воздух из внешней среды?","Носовая полость",["Носовая полость","Трахея","Бронхи","Альвеолы"],"Воздух проходит через носовую полость, где очищается, согревается и увлажняется."],
+   ["Какой орган проводит воздух от гортани к бронхам?","Трахея",["Трахея","Пищевод","Глотка","Диафрагма"],"Трахея проводит воздух к главным бронхам."],
+   ["На какие ветви делится трахея в грудной полости?","Главные бронхи",["Главные бронхи","Мочеточники","Пищевод","Кровеносные сосуды"],"Главные бронхи входят в лёгкие и ветвятся на более мелкие бронхи."],
+   ["Как называются мелкие воздушные структуры, где происходит газообмен?","Альвеолы",["Альвеолы","Нефроны","Ворсинки","Нейроны"],"Альвеолы — тонкостенные структуры, окружённые капиллярами."],
+   ["Какая мышца помогает изменять объём грудной полости при дыхании?","Диафрагма",["Диафрагма","Бицепс","Жевательная мышца","Межкостная мышца кисти"],"Диафрагма — основная дыхательная мышца млекопитающих."],
+   ["Какая оболочка покрывает лёгкие и выстилает грудную полость?","Плевра",["Плевра","Брюшина","Надкостница","Перикард"],"Плевра состоит из листков, между которыми находится плевральная полость."]
+  ]}
+ ];
+ let stage=0,item=0,score=0,errors=0,locked=false,completed=false;
+ const el=id=>document.getElementById(id);
+ function renderTrack(){el("ac-track").innerHTML="";stages.forEach((s,i)=>{let b=document.createElement("span");b.className="ac-step"+(i===stage?" active":"")+(i<stage?" done":"");b.textContent=(i+1)+". "+s.name;el("ac-track").appendChild(b)})}
+ function render(){locked=false;completed=false;const s=stages[stage],q=s.items[item];renderTrack();el("ac-stage-label").textContent="Этап "+(stage+1)+" из "+stages.length+" · Задание "+(item+1)+" из "+s.items.length;el("ac-title").textContent=s.name;el("ac-task").textContent=s.desc+" "+q[0];el("ac-feedback").textContent="";el("ac-continue").hidden=true;el("ac-options").innerHTML="";q[2].forEach(v=>{let b=document.createElement("button");b.textContent=v;b.addEventListener("click",()=>check(v,b));el("ac-options").appendChild(b)});el("ac-score").textContent=score;el("ac-errors").textContent=errors}
+ function check(v,btn){if(locked||completed)return;locked=true;let right=stages[stage].items[item][1],opts=[...el("ac-options").children];opts.forEach(b=>b.disabled=true);
+  if(v===right){score+=10;el("ac-feedback").textContent="Правильно! +10 баллов. "+stages[stage].items[item][3];btn.style.background="#d8f3e2";btn.style.borderColor="#31945b";el("ac-continue").hidden=false;el("ac-continue").textContent=(item===stages[stage].items.length-1)?"Завершить этап":"Следующее задание";}
+  else{score=Math.max(0,score-5);errors++;el("ac-feedback").textContent="Ошибка: −5 баллов. Правильный ответ: "+right+". "+stages[stage].items[item][3]+" Попробуй это задание ещё раз — следующий этап пока закрыт.";btn.style.background="#ffe4e1";btn.style.borderColor="#c85e54";el("ac-score").textContent=score;el("ac-errors").textContent=errors;let retry=document.createElement("button");retry.className="ac-main";retry.textContent="Повторить это задание";retry.style.marginTop="12px";retry.addEventListener("click",render);el("ac-options").appendChild(retry);}
+  el("ac-score").textContent=score;el("ac-errors").textContent=errors;
+ }
+ el("ac-continue").addEventListener("click",()=>{if(!locked)return;if(item<stages[stage].items.length-1){item++;render()}else if(stage<stages.length-1){stage++;item=0;render()}else{completed=true;renderTrack();el("ac-stage-label").textContent="Курс завершён";el("ac-title").textContent="Поздравляем! Ты завершил учебную практику.";el("ac-task").textContent="Итог: "+score+" баллов. Всего ошибок за прохождение: "+errors+". Можно начать курс заново для повторения.";el("ac-options").innerHTML="";el("ac-feedback").textContent="Все пять этапов пройдены последовательно.";el("ac-continue").hidden=true;el("ac-lock").textContent="Курс завершён. Чтобы повторить материал, нажми «Сбросить прохождение и начать сначала».";}}
+ );
+ el("ac-reset").addEventListener("click",()=>{stage=0;item=0;score=0;errors=0;el("ac-lock").textContent="Правило: при ошибке баллы снимаются, а задание остаётся открытым. К следующему этапу можно перейти только после правильного выполнения всех пунктов текущего этапа.";render()});
+ render();
+})();
+</script>
+
+<section id="vet-game">
+  <div class="vg-top">
+    <div>
+      <h2>🎮 Ветеринарная академия — игра</h2>
+      <div class="vg-muted">Учись распознавать кости, органы и системы организма животных.</div>
+    </div>
+    <div class="vg-stats">
+      <span class="vg-pill">⭐ Очки: <b id="vg-score">0</b></span>
+      <span class="vg-pill">📘 Уровень: <b id="vg-level">1</b></span>
+      <span class="vg-pill">Вопрос: <b id="vg-count">1/10</b></span>
+    </div>
+  </div>
+  <div class="vg-progress"><span id="vg-progress"></span></div>
+  <div class="vg-card">
+    <div class="vg-muted" id="vg-category">Разминка</div>
+    <h3 id="vg-question">Загрузка задания…</h3>
+    <p id="vg-hint" class="vg-muted">Выбери один правильный ответ.</p>
+    <div class="vg-options" id="vg-options"></div>
+    <div class="vg-feedback" id="vg-feedback" aria-live="polite"></div>
+    <button id="vg-next" class="vg-next" hidden>Следующий вопрос →</button>
+  </div>
+  <div class="vg-card">
+    <h3>📋 Правила игры</h3>
+    <p>За правильный ответ начисляется 10 очков. После каждого ответа появляется короткое объяснение. Пройди 10 вопросов, чтобы завершить уровень.</p>
+    <p class="vg-muted">Это учебная игра: вопросы помогают запоминать анатомию, но не заменяют занятия с преподавателем и ветеринарную практику.</p>
+    <button id="vg-restart" type="button">Начать заново</button>
+  </div>
+</section>
+<script>
+(function(){
+ const questions = [
+  {c:"Остеология · Кости",q:"Как называется кость, образующая верхнюю часть черепа?",o:["Лобная кость","Бедренная кость","Лопатка","Большеберцовая кость"],a:0,e:"Лобная кость входит в состав мозгового отдела черепа и формирует область лба."},
+  {c:"Остеология · Кости",q:"Какая кость является самой длинной в скелете конечности?",o:["Рёберная","Бедренная","Теменная","Носовая"],a:1,e:"Бедренная кость — крупная длинная кость тазовой конечности."},
+  {c:"Остеология · Кости",q:"Как называется костная структура, защищающая головной мозг?",o:["Грудная клетка","Таз","Череп","Позвоночник"],a:2,e:"Череп окружает и защищает головной мозг."},
+  {c:"Спланхнология · Органы",q:"Какой орган перекачивает кровь по сосудам?",o:["Печень","Сердце","Желудок","Лёгкое"],a:1,e:"Сердце — мышечный орган, который обеспечивает движение крови по кровеносной системе."},
+  {c:"Спланхнология · Органы",q:"Где у млекопитающих происходит основной газообмен?",o:["В альвеолах лёгких","В желудке","В почках","В костном мозге"],a:0,e:"В альвеолах лёгких кислород поступает в кровь, а углекислый газ выводится из неё."},
+  {c:"Пищеварительная система",q:"Какой орган вырабатывает желчь?",o:["Поджелудочная железа","Печень","Селезёнка","Пищевод"],a:1,e:"Желчь образуется в печени и помогает переваривать жиры."},
+  {c:"Мочевая система",q:"Какова основная функция почек?",o:["Перекачивать кровь","Фильтровать кровь и образовывать мочу","Переваривать пищу","Проводить нервные импульсы"],a:1,e:"Почки удаляют из крови продукты обмена и участвуют в поддержании водно-солевого баланса."},
+  {c:"Нервная система",q:"Какая часть нервной системы находится внутри позвоночного канала?",o:["Спинной мозг","Сердце","Трахея","Печень"],a:0,e:"Спинной мозг расположен в позвоночном канале и связан с головным мозгом."},
+  {c:"Репродуктивная система",q:"Какой орган вырабатывает яйцеклетки у самок млекопитающих?",o:["Семенник","Яичник","Матка","Мочевой пузырь"],a:1,e:"Яичники образуют яйцеклетки и вырабатывают половые гормоны."},
+  {c:"Сравнительная анатомия",q:"К какому классу относятся корова, лошадь, собака и кошка?",o:["Птицы","Рыбы","Млекопитающие","Пресмыкающиеся"],a:2,e:"Все перечисленные животные относятся к классу млекопитающих."},
+  {c:"Анатомия птиц",q:"Что характерно для многих костей птиц?",o:["Пневматичность — наличие воздушных полостей","Отсутствие скелета","Наличие жабр","Наличие наружного панциря"],a:0,e:"У многих птиц некоторые кости имеют воздушные полости, что связано с особенностями строения и облегчением скелета."},
+  {c:"Гистология · Ткани",q:"Какая ткань покрывает поверхности тела и выстилает полости органов?",o:["Мышечная","Эпителиальная","Нервная","Костная"],a:1,e:"Эпителиальная ткань покрывает тело, выстилает полости и образует многие железы."}
+ ];
+ let order=[],pos=0,score=0,answered=false;
+ const $=id=>document.getElementById(id);
+ function shuffle(a){return a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);}
+ function start(){order=shuffle(questions).slice(0,10);pos=0;score=0;answered=false;$("vg-score").textContent=score;$("vg-level").textContent=1;$("vg-next").hidden=true;show();}
+ function show(){
+  const q=order[pos];answered=false;
+  $("vg-category").textContent=q.c;$("vg-question").textContent=q.q;$("vg-hint").textContent="Выбери один правильный ответ.";
+  $("vg-feedback").textContent="";$("vg-next").hidden=true;$("vg-count").textContent=(pos+1)+"/"+order.length;
+  $("vg-progress").style.width=(pos/order.length*100)+"%";
+  const box=$("vg-options");box.innerHTML="";
+  q.o.forEach((v,i)=>{const b=document.createElement("button");b.type="button";b.className="vg-option";b.textContent=v;b.addEventListener("click",()=>answer(i));box.appendChild(b);});
+ }
+ function answer(i){
+  if(answered)return;answered=true;const q=order[pos],buttons=[...$("vg-options").children];
+  buttons.forEach((b,n)=>{b.disabled=true;if(n===q.a)b.classList.add("correct");else if(n===i)b.classList.add("wrong");});
+  if(i===q.a){
+   score+=10;$("vg-feedback").textContent="Верно! +10 очков. "+q.e;
+   $("vg-next").hidden=false;$("vg-next").textContent=pos===order.length-1?"Завершить уровень":"Следующий вопрос →";
+  } else {
+   $("vg-feedback").textContent="Ошибка! Переход дальше закрыт. Правильный ответ: "+q.o[q.a]+". "+q.e+" Повтори этот вопрос.";
+   const retry=document.createElement("button");retry.className="vg-next";retry.textContent="Повторить вопрос";retry.addEventListener("click",show);$("vg-options").appendChild(retry);
+   $("vg-next").hidden=true;
+  }
+  $("vg-score").textContent=score;
+ }
+ $("vg-next").addEventListener("click",()=>{if(pos<order.length-1){pos++;show();}else finish();});
+ function finish(){
+  $("vg-progress").style.width="100%";$("vg-category").textContent="Уровень завершён";
+  $("vg-question").textContent="Твой результат: "+score+" из 100 очков!";
+  $("vg-options").innerHTML="";$("vg-feedback").textContent=score>=80?"Отлично! Ты хорошо знаешь основы анатомии.":score>=50?"Хорошая работа! Повтори вопросы, в которых ошибся.":"Это только начало. Повтори материал и попробуй ещё раз.";
+  $("vg-next").hidden=true;$("vg-count").textContent="10/10";$("vg-level").textContent=score>=80?"2":"1";
+ }
+ $("vg-restart").addEventListener("click",start);start();
+})();
+</script>
+</body></html>
